@@ -1,14 +1,17 @@
 package main
 
+//Nama: M. Nabil Fabian
+//NIM: 103032400091
+
 import (
 	"fmt"
 )
 
 // --- KONSTANTA DAN TIPE DATA ---
 
-const MAX_MENU_PER_HARI = 10
+const MAX_MENU_PER_HARI = 100 //Menambahkan maksimal menu yang bisa diinput perhari
 const JUMLAH_HARI = 7
-const JUMLAH_MENU = 5 
+const JUMLAH_MENU = 5
 
 type MenuItem struct {
 	Nama  string
@@ -17,17 +20,17 @@ type MenuItem struct {
 
 type Penjualan struct {
 	Menu                    MenuItem
-	Jumlah, TotalPendapatan int 
+	Jumlah, TotalPendapatan int
 }
 
 type DataHarian struct {
 	Hari                                     string
 	PenjualanMenu                            [MAX_MENU_PER_HARI]Penjualan
-	JumlahMenuTerjual, TotalPendapatanHarian int 
+	JumlahMenuTerjual, TotalPendapatanHarian int
 }
 
 type tabMingguan [JUMLAH_HARI]DataHarian
-type tabMenuItem [JUMLAH_MENU]MenuItem 
+type tabMenuItem [JUMLAH_MENU]MenuItem
 
 // --- FUNGSI UTAMA ---
 
@@ -265,7 +268,6 @@ func tampilkanRincianPenjualan(A *tabMingguan, MenuTersedia tabMenuItem) {
 	}
 }
 
-
 func tampilkanTotalPendapatanPerHari(A *tabMingguan) {
 	fmt.Println("\n=== Total Pendapatan per Hari (diurutkan berdasarkan hari) ===")
 	var i int = 0
@@ -324,7 +326,7 @@ func tampilkanMenuTerlarisMingguan(A *tabMingguan, MenuTersedia tabMenuItem) {
 				if totalPenjualanMenu[k].Menu.Nama == penjualanHarian.Menu.Nama && !ditemukan {
 					totalPenjualanMenu[k].Jumlah += penjualanHarian.Jumlah
 					totalPenjualanMenu[k].TotalPendapatan += penjualanHarian.TotalPendapatan
-					ditemukan = true 
+					ditemukan = true
 				}
 				k++
 			}
@@ -356,7 +358,6 @@ func tampilkanMenuTerlarisMingguan(A *tabMingguan, MenuTersedia tabMenuItem) {
 	}
 	fmt.Println()
 }
-
 
 // --- FITUR 3: CARI DATA ---
 
